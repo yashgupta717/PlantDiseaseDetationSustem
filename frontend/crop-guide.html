@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Guide — PlantCare AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <div class="page-content page-enter">
+      <section class="container">
+        <h1 class="section-title">Crop Guide</h1>
+        <p class="section-subtitle">Essential knowledge for growing healthy crops.</p>
+      </section>
+
+      <!-- Categories -->
+      <section class="container mt-6">
+        <h2 class="font-bold text-lg mb-4">Crop Categories</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" id="categoryCards">
+          <button class="card card-hover text-center cursor-pointer category-btn active" data-category="all" style="text-decoration:none;">
+            <div class="mx-auto mb-2" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+            </div>
+            <p class="font-semibold text-sm">All Crops</p>
+          </button>
+          <button class="card card-hover text-center cursor-pointer category-btn" data-category="Cereals" style="text-decoration:none;">
+            <div class="mx-auto mb-2" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(234,179,8,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 2 22l9.53-1.47"/><path d="M14.62 9.38c.504-.504 1.215-.765 1.938-.765s1.434.261 1.938.765c.504.504.765 1.215.765 1.938s-.261 1.434-.765 1.938L12 18l-3-3 4.62-4.62Z"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Cereals</p>
+          </button>
+          <button class="card card-hover text-center cursor-pointer category-btn" data-category="Vegetables" style="text-decoration:none;">
+            <div class="mx-auto mb-2" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7 7 7 0 0 0-7-7 7 7 0 0 0-7 7 7 7 0 0 0 7 7Z"/><path d="M12 2v6"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Vegetables</p>
+          </button>
+          <button class="card card-hover text-center cursor-pointer category-btn" data-category="Fruits" style="text-decoration:none;">
+            <div class="mx-auto mb-2" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(239,68,68,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Fruits</p>
+          </button>
+          <button class="card card-hover text-center cursor-pointer category-btn" data-category="Pulses" style="text-decoration:none;">
+            <div class="mx-auto mb-2" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(168,85,247,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="8" r="1.5"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Pulses</p>
+          </button>
+          <button class="card card-hover text-center cursor-pointer category-btn" data-category="Cash Crops" style="text-decoration:none;">
+            <div class="mx-auto mb-2" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(234,179,8,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Cash Crops</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Search -->
+      <section class="container mt-6">
+        <div class="max-w-md">
+          <input type="text" id="cropSearch" class="input" placeholder="Search crops..." />
+        </div>
+      </section>
+
+      <!-- Crop Cards -->
+      <section class="container mt-6">
+        <div id="cropGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+      const CROPS = [
+        {
+          name: "Rice", category: "Cereals", season: "Kharif (Jun-Nov)",
+          water: "High (1000-1500mm)", soil: "Clay/Loamy",
+          temp: "20-35°C", period: "100-150 days",
+          care: "Maintain standing water during growth. Ensure proper drainage before harvest."
+        },
+        {
+          name: "Wheat", category: "Cereals", season: "Rabi (Nov-Apr)",
+          water: "Medium (450-650mm)", soil: "Loamy/Sandy Loam",
+          temp: "10-25°C", period: "110-130 days",
+          care: "Sow at the right time for maximum tillering. Apply irrigation at critical growth stages."
+        },
+        {
+          name: "Maize", category: "Cereals", season: "Kharif (Jun-Oct)",
+          water: "Medium (500-800mm)", soil: "Well-drained Loamy",
+          temp: "18-32°C", period: "90-120 days",
+          care: "Requires full sunlight. Ensure weed control in early stages for optimal yield."
+        },
+        {
+          name: "Tomato", category: "Vegetables", season: "All seasons (Rabi best)",
+          water: "Moderate (600-800mm)", soil: "Well-drained Sandy Loam",
+          temp: "18-28°C", period: "90-150 days",
+          care: "Stake plants for support. Watch for blight and pests. Regular watering is essential."
+        },
+        {
+          name: "Potato", category: "Vegetables", season: "Rabi (Oct-Mar)",
+          water: "Moderate (500-700mm)", soil: "Sandy Loam",
+          temp: "15-25°C", period: "90-120 days",
+          care: "Hill up soil around plants. Avoid waterlogging. Harvest when foliage yellows."
+        },
+        {
+          name: "Onion", category: "Vegetables", season: "Rabi (Nov-May)",
+          water: "Low-Moderate (350-500mm)", soil: "Sandy Loam",
+          temp: "13-25°C", period: "100-140 days",
+          care: "Stop irrigation 15 days before harvest. Cure bulbs well for storage."
+        },
+        {
+          name: "Mango", category: "Fruits", season: "Spring (Feb-Mar bloom)",
+          water: "Moderate (1000-1500mm)", soil: "Deep Loamy",
+          temp: "22-35°C", period: "Perennial (3-5 yr to fruit)",
+          care: "Prune annually. Protect from flowering frost. Irrigate during fruit development."
+        },
+        {
+          name: "Banana", category: "Fruits", season: "Year-round",
+          water: "High (1500-2000mm)", soil: "Rich Loamy",
+          temp: "25-30°C", period: "300-400 days",
+          care: "Provide strong support to plants. Maintain soil moisture. Remove suckers regularly."
+        },
+        {
+          name: "Chickpea", category: "Pulses", season: "Rabi (Oct-Mar)",
+          water: "Low (250-350mm)", soil: "Sandy Loam",
+          temp: "15-25°C", period: "90-120 days",
+          care: "Drought tolerant. Avoid excessive irrigation. Watch for pod borer pests."
+        },
+        {
+          name: "Pigeon Pea", category: "Pulses", season: "Kharif (Jul-Jan)",
+          water: "Low-Moderate (400-600mm)", soil: "Loamy/Sandy",
+          temp: "20-30°C", period: "150-200 days",
+          care: "Requires good drainage. Intercrop with cereals for efficient land use."
+        },
+        {
+          name: "Sugarcane", category: "Cash Crops", season: "Year-round (Spring best)",
+          water: "High (1500-2500mm)", soil: "Deep Loamy",
+          temp: "25-35°C", period: "300-360 days",
+          care: "Regular irrigation and fertilization. Earthing up to prevent lodging."
+        },
+        {
+          name: "Cotton", category: "Cash Crops", season: "Kharif (Jun-Dec)",
+          water: "Moderate (600-900mm)", soil: "Black/Sandy Loam",
+          temp: "25-35°C", period: "150-180 days",
+          care: "Monitor for bollworm pests. Avoid excessive nitrogen. Timely harvesting is crucial."
+        },
+      ];
+
+      let activeCategory = "all";
+      let searchTerm = "";
+
+      function renderCrops() {
+        let filtered = CROPS;
+        if (activeCategory !== "all") {
+          filtered = filtered.filter(c => c.category === activeCategory);
+        }
+        if (searchTerm) {
+          const q = searchTerm.toLowerCase();
+          filtered = filtered.filter(c => c.name.toLowerCase().includes(q) || c.category.toLowerCase().includes(q));
+        }
+
+        if (filtered.length === 0) {
+          showEmpty("cropGrid", "No crops found", "Try a different search or category filter.");
+          return;
+        }
+
+        const categoryColors = {
+          "Cereals": "#facc15",
+          "Vegetables": "#22c55e",
+          "Fruits": "#f87171",
+          "Pulses": "#c084fc",
+          "Cash Crops": "#facc15",
+        };
+
+        setHTML("cropGrid", filtered.map((c, i) => `
+          <div class="card card-hover animate-fade-in-up" style="animation-delay:${i * 0.05}s;">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-lg">${escapeHTML(c.name)}</h3>
+              <span class="badge" style="background: ${categoryColors[c.category] || "var(--primary)"}15; color: ${categoryColors[c.category] || "var(--primary)"}; border: 1px solid ${categoryColors[c.category] || "var(--primary)"}20;">${escapeHTML(c.category)}</span>
+            </div>
+            <div class="space-y-0">
+              <div class="info-row"><span class="info-label">Best Season</span><span class="info-value">${escapeHTML(c.season)}</span></div>
+              <div class="info-row"><span class="info-label">Water Requirement</span><span class="info-value">${escapeHTML(c.water)}</span></div>
+              <div class="info-row"><span class="info-label">Soil Type</span><span class="info-value">${escapeHTML(c.soil)}</span></div>
+              <div class="info-row"><span class="info-label">Temperature</span><span class="info-value">${escapeHTML(c.temp)}</span></div>
+              <div class="info-row"><span class="info-label">Growing Period</span><span class="info-value">${escapeHTML(c.period)}</span></div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/5">
+              <p class="text-muted text-sm">${escapeHTML(c.care)}</p>
+            </div>
+          </div>
+        `).join(""));
+      }
+
+      document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.category;
+          renderCrops();
+        });
+      });
+
+      document.getElementById("cropSearch").addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderCrops();
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderCrops();
+      });
+    </script>
+  </body>
+</html>

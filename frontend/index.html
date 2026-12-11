@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — PlantCare AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <div class="page-content page-enter">
+      <!-- Hero -->
+      <section class="hero-bg" style="padding: 3rem 0 2rem;">
+        <div class="container text-center">
+          <div class="badge badge-green mb-4 animate-fade-in-up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+            Intelligent tools for modern growers
+          </div>
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight animate-fade-in-up" style="animation-delay:0.1s;">
+            Smart Farming<br /><span class="text-primary">Starts Here.</span>
+          </h1>
+          <p class="text-muted text-lg mt-4 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay:0.2s;">
+            AI-powered insights for healthier crops, better decisions and smarter farming.
+          </p>
+          <div class="flex flex-wrap gap-3 justify-center mt-8 animate-fade-in-up" style="animation-delay:0.3s;">
+            <a href="chat.html" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Ask AI Assistant
+            </a>
+            <a href="disease.html" class="btn btn-secondary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+              Detect Plant Disease
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Cards -->
+      <section class="container mt-8">
+        <div class="stat-strip">
+          <div class="stat-item"><div class="stat-value text-light-green">4</div><div class="stat-label">Smart tools in one place</div></div>
+          <div class="stat-item"><div class="stat-value">24/7</div><div class="stat-label">AI guidance when you need it</div></div>
+          <div class="stat-item"><div class="stat-value text-light-green">Live</div><div class="stat-label">Weather and market signals</div></div>
+        </div>
+      </section>
+
+      <section class="container mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Weather Card -->
+          <div class="card card-hover" id="weatherCard">
+            <div id="weatherContent">
+              <div class="flex items-center gap-2 mb-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg>
+                <span class="text-sm font-semibold">Weather</span>
+              </div>
+              <div class="skeleton h-6 w-24 mb-2"></div>
+              <div class="skeleton h-10 w-16 mb-2"></div>
+              <div class="skeleton h-4 w-full mb-1"></div>
+              <div class="skeleton h-4 w-3/4"></div>
+            </div>
+          </div>
+
+          <!-- Crop Health Card -->
+          <a href="disease.html" class="card card-hover" style="text-decoration:none;">
+            <div class="flex items-center gap-2 mb-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+              <span class="text-sm font-semibold">Crop Health</span>
+            </div>
+            <p class="text-muted text-sm mb-3">Detect diseases instantly with AI-powered image analysis.</p>
+            <div class="badge badge-green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Ready to scan
+            </div>
+            <p class="text-primary text-sm font-medium mt-3">Detect Disease &rarr;</p>
+          </a>
+
+          <!-- Market Card -->
+          <div class="card card-hover" id="marketCard">
+            <div id="marketContent">
+              <div class="flex items-center gap-2 mb-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="text-sm font-semibold">Market</span>
+              </div>
+              <div class="skeleton h-6 w-28 mb-2"></div>
+              <div class="skeleton h-8 w-20 mb-2"></div>
+              <div class="skeleton h-4 w-full mb-1"></div>
+              <div class="skeleton h-4 w-2/3"></div>
+            </div>
+          </div>
+
+          <!-- AI Assistant Card -->
+          <div class="card card-hover">
+            <div class="flex items-center gap-2 mb-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              <span class="text-sm font-semibold">AI Assistant</span>
+            </div>
+            <p class="text-muted text-sm mb-3">Ask PlantCare AI anything about farming.</p>
+            <a href="chat.html" class="btn btn-primary btn-sm w-full">Open AI Assistant</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="container mt-8">
+        <h2 class="section-title mb-4">Quick Actions</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <a href="weather.html" class="card card-hover text-center" style="text-decoration:none;">
+            <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:1rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Weather</p>
+            <p class="text-muted-2 text-xs mt-1">Check forecast</p>
+          </a>
+          <a href="disease.html" class="card card-hover text-center" style="text-decoration:none;">
+            <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:1rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Disease Detection</p>
+            <p class="text-muted-2 text-xs mt-1">Scan your crops</p>
+          </a>
+          <a href="chat.html" class="card card-hover text-center" style="text-decoration:none;">
+            <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:1rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </div>
+            <p class="font-semibold text-sm">AI Assistant</p>
+            <p class="text-muted-2 text-xs mt-1">Get instant advice</p>
+          </a>
+          <a href="market.html" class="card card-hover text-center" style="text-decoration:none;">
+            <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:1rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <p class="font-semibold text-sm">Market Prices</p>
+            <p class="text-muted-2 text-xs mt-1">Track crop prices</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- How PlantCare AI Helps -->
+      <section class="container mt-10">
+        <p class="section-kicker mb-2">One connected farming workspace</p>
+        <h2 class="section-title mb-1">Why PlantCare AI?</h2>
+        <p class="section-subtitle mb-6">Powerful tools to support every step of your farming journey.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card">
+            <div class="mb-3" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm mb-1">Weather Intelligence</h3>
+            <p class="text-muted text-sm">Real-time weather data and forecasts to plan your farming activities.</p>
+          </div>
+          <div class="card">
+            <div class="mb-3" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm mb-1">Disease Detection</h3>
+            <p class="text-muted text-sm">Upload a plant photo and let AI identify diseases and suggest treatments.</p>
+          </div>
+          <div class="card">
+            <div class="mb-3" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm mb-1">AI Farming Assistant</h3>
+            <p class="text-muted text-sm">Ask questions about crops, soil, and diseases to get instant AI guidance.</p>
+          </div>
+          <div class="card">
+            <div class="mb-3" style="width:40px;height:40px;border-radius:0.75rem;background:rgba(34,197,94,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm mb-1">Market Insights</h3>
+            <p class="text-muted text-sm">Stay updated on crop prices and market trends to sell at the right time.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+      async function loadDashboardWeather() {
+        try {
+          const data = await fetchWeather("Delhi");
+          const temp = data.temperature ?? data.temp ?? data.main?.temp;
+          const condition = data.condition ?? data.weather?.[0]?.main ?? data.weather_condition;
+          const humidity = data.humidity ?? data.main?.humidity;
+          const wind = data.windSpeed ?? data.wind_speed ?? data.wind?.speed;
+          const city = data.city ?? data.name ?? "Delhi";
+          const iconType = getWeatherIcon(condition);
+
+          setHTML("weatherContent", `
+            <div class="flex items-center gap-2 mb-3">
+              ${renderWeatherIcon(iconType, 18)}
+              <span class="text-sm font-semibold">${escapeHTML(String(city))}</span>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-3xl font-bold">${temp != null ? Math.round(temp) : "--"}°C</span>
+              <span class="text-muted text-sm">${escapeHTML(condition || "")}</span>
+            </div>
+            <div class="text-muted-2 text-xs space-y-1">
+              ${humidity != null ? `<p>Humidity: ${humidity}%</p>` : ""}
+              ${wind != null ? `<p>Wind: ${wind} km/h</p>` : ""}
+            </div>
+            <a href="weather.html" class="text-primary text-sm font-medium mt-3 inline-block">View forecast &rarr;</a>
+          `);
+        } catch {
+          setHTML("weatherContent", `
+            <div class="flex items-center gap-2 mb-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg>
+              <span class="text-sm font-semibold">Weather</span>
+            </div>
+            <p class="text-muted-2 text-sm mb-2">Weather data unavailable.</p>
+            <a href="weather.html" class="text-primary text-sm font-medium">Try on Weather page &rarr;</a>
+          `);
+        }
+      }
+
+      async function loadDashboardMarket() {
+        try {
+          const data = await fetchMarket();
+          const items = Array.isArray(data) ? data : data.data || data.crops || data.items || [];
+          if (items.length > 0) {
+            const first = items[0];
+            const name = first.crop || first.name || first.commodity || "Crop";
+            const price = first.price || first.currentPrice || first.modal_price || first.modalPrice || "N/A";
+            const unit = first.unit || first.priceUnit || first.price_unit || "";
+            setHTML("marketContent", `
+              <div class="flex items-center gap-2 mb-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="text-sm font-semibold">Market</span>
+              </div>
+              <p class="text-sm font-medium mb-1">${escapeHTML(String(name))}</p>
+              <p class="text-2xl font-bold text-primary">${escapeHTML(String(price))} <span class="text-sm text-muted-2 font-normal">${escapeHTML(String(unit))}</span></p>
+              <p class="text-muted-2 text-xs mt-2">${items.length} crop${items.length > 1 ? "s" : ""} available</p>
+              <a href="market.html" class="text-primary text-sm font-medium mt-3 inline-block">View market &rarr;</a>
+            `);
+          } else {
+            setHTML("marketContent", `
+              <div class="flex items-center gap-2 mb-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="text-sm font-semibold">Market</span>
+              </div>
+              <p class="text-muted-2 text-sm">No market data available.</p>
+              <a href="market.html" class="text-primary text-sm font-medium mt-3 inline-block">View market &rarr;</a>
+            `);
+          }
+        } catch {
+          setHTML("marketContent", `
+            <div class="flex items-center gap-2 mb-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span class="text-sm font-semibold">Market</span>
+            </div>
+            <p class="text-muted-2 text-sm mb-2">Market data unavailable.</p>
+            <a href="market.html" class="text-primary text-sm font-medium">Try on Market page &rarr;</a>
+          `);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadDashboardWeather();
+        loadDashboardMarket();
+      });
+    </script>
+  </body>
+</html>

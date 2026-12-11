@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile — PlantCare AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <div class="page-content page-enter">
+      <section class="container">
+        <h1 class="section-title">Profile</h1>
+        <p class="section-subtitle">Manage your account and farming preferences.</p>
+      </section>
+
+      <!-- Profile Header -->
+      <section class="container mt-6">
+        <div class="card flex flex-col md:flex-row items-center gap-6">
+          <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg, rgba(34,197,94,0.15), rgba(74,222,128,0.05));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="flex-1 text-center md:text-left">
+            <h2 class="text-xl font-bold" id="profileName"></h2>
+            <p class="text-muted text-sm mt-1" id="profileEmail"></p>
+            <div class="flex flex-wrap gap-2 justify-center md:justify-start mt-3">
+              <span class="badge badge-green">Active</span>
+              <span class="badge badge-muted" id="profileLocation">Location not set</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="editProfileBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Edit Profile
+          </button>
+        </div>
+      </section>
+
+      <!-- Profile Information -->
+      <section class="container mt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card">
+            <h2 class="font-bold text-lg mb-4 flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Profile Information
+            </h2>
+            <div class="info-row"><span class="info-label">Name</span><span class="info-value" id="infoName">Farmer User</span></div>
+            <div class="info-row"><span class="info-label">Email</span><span class="info-value" id="infoEmail">farmer@example.com</span></div>
+            <div class="info-row"><span class="info-label">Location</span><span class="info-value" id="infoLocation">Not set</span></div>
+            <div class="info-row"><span class="info-label">Farming Interests</span><span class="info-value" id="infoInterests">Not set</span></div>
+          </div>
+
+          <div class="card">
+            <h2 class="font-bold text-lg mb-4 flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Account Settings
+            </h2>
+            <div class="space-y-3">
+              <button class="btn btn-secondary w-full justify-start" id="changePasswordBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Change Password
+              </button>
+              <button class="btn btn-secondary w-full justify-start" id="notificationsBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                Notification Preferences
+              </button>
+              <button class="btn btn-secondary w-full justify-start" id="privacyBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Privacy & Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Edit Form (hidden by default) -->
+      <section class="container mt-6" id="editSection" style="display:none;">
+        <div class="card max-w-2xl mx-auto">
+          <h2 class="font-bold text-lg mb-4">Edit Profile</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="text-sm font-medium block mb-1.5">Name</label>
+              <input type="text" id="editName" class="input" placeholder="Your name" />
+            </div>
+            <div>
+              <label class="text-sm font-medium block mb-1.5">Email</label>
+              <input type="email" id="editEmail" class="input" placeholder="farmer@example.com" />
+            </div>
+            <div>
+              <label class="text-sm font-medium block mb-1.5">Location</label>
+              <input type="text" id="editLocation" class="input" placeholder="e.g. Punjab, India" />
+            </div>
+            <div>
+              <label class="text-sm font-medium block mb-1.5">Farming Interests</label>
+              <input type="text" id="editInterests" class="input" placeholder="e.g. Wheat, Rice, Vegetables" />
+            </div>
+            <div class="flex gap-3">
+              <button class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+              <button class="btn btn-ghost" id="cancelEditBtn">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logout -->
+      <section class="container mt-6 mb-4">
+        <div class="card flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="font-semibold">Sign Out</h3>
+            <p class="text-muted text-sm mt-1">Sign out of your PlantCare AI account.</p>
+          </div>
+          <a href="login.html" class="btn btn-danger" data-logout>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+      // name/email come from the backend; location & interests are kept in this browser only
+      let profile = { name: "", email: "", location: "", interests: "" };
+      const EXTRA_KEY = "plantcare_profile_extra";
+
+      function loadExtra() {
+        try {
+          const x = JSON.parse(localStorage.getItem(EXTRA_KEY) || "{}");
+          profile.location = x.location || "";
+          profile.interests = x.interests || "";
+        } catch {}
+      }
+
+      function renderProfile() {
+        document.getElementById("profileName").textContent = profile.name;
+        document.getElementById("profileEmail").textContent = profile.email;
+        document.getElementById("infoName").textContent = profile.name;
+        document.getElementById("infoEmail").textContent = profile.email;
+        document.getElementById("infoLocation").textContent = profile.location || "Not set";
+        document.getElementById("infoInterests").textContent = profile.interests || "Not set";
+        document.getElementById("profileLocation").textContent = profile.location || "Location not set";
+      }
+
+      async function loadProfile() {
+        loadExtra();
+        try {
+          const user = await fetchProfile();
+          profile.name = user.name;
+          profile.email = user.email;
+          renderProfile();
+        } catch (err) {
+          // 401 already redirects to login.html
+          if (err.message !== "Unauthorized") alert(err.message);
+        }
+      }
+
+      document.getElementById("editProfileBtn").addEventListener("click", () => {
+        const section = document.getElementById("editSection");
+        section.style.display = section.style.display === "none" ? "block" : "none";
+        if (section.style.display === "block") {
+          document.getElementById("editName").value = profile.name;
+          document.getElementById("editEmail").value = profile.email;
+          document.getElementById("editLocation").value = profile.location;
+          document.getElementById("editInterests").value = profile.interests;
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+        const name = document.getElementById("editName").value.trim();
+        const email = document.getElementById("editEmail").value.trim();
+        if (!name || !email) { alert("Name and email are required."); return; }
+
+        try {
+          const user = await updateProfile(name, email);
+          profile.name = user.name;
+          profile.email = user.email;
+          profile.location = document.getElementById("editLocation").value.trim();
+          profile.interests = document.getElementById("editInterests").value.trim();
+          localStorage.setItem(EXTRA_KEY, JSON.stringify({ location: profile.location, interests: profile.interests }));
+          renderProfile();
+          document.getElementById("editSection").style.display = "none";
+        } catch (err) {
+          if (err.message !== "Unauthorized") alert(err.message);
+        }
+      });
+
+      document.getElementById("cancelEditBtn").addEventListener("click", () => {
+        document.getElementById("editSection").style.display = "none";
+      });
+
+      document.getElementById("changePasswordBtn").addEventListener("click", () => {
+        alert("Password change is not available yet.");
+      });
+      document.getElementById("notificationsBtn").addEventListener("click", () => {
+        alert("Notification preferences will be available in a future update.");
+      });
+      document.getElementById("privacyBtn").addEventListener("click", () => {
+        alert("Privacy settings will be available in a future update.");
+      });
+
+      document.addEventListener("DOMContentLoaded", loadProfile);
+    </script>
+  </body>
+</html>
